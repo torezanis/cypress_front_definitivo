@@ -1,10 +1,7 @@
+Feature: realizar login com sucesso
 
-
-Feature: Validar login com sucesso no QA pratice
-
-
-  Scenario: Realizar login com sucesso
-    Given que acesso o site QA Pratice
-    When eu preencho os dados para cadastro
-    And eu clico no botão registrar
-    Then deve ser possivel cadastrar usuario com sucesso
+    Scenario: realizar login com sucesso
+        Given user preenche campo Email com valor "admin@admin.com"
+        When preenche o campo Password com valor "admin123"
+        And clicar no botão Submit
+        Then será logado com sucesso

@@ -4,8 +4,8 @@ import PageBase from './pageBase/base';
 export default class MenuPage extends PageBase {
     elements = {
       menuForms:    () => cy.get('#forms'),
-      
-
+      menuLogin:    () => cy.get('#login'),
+     
     }
   
 
@@ -13,6 +13,11 @@ export default class MenuPage extends PageBase {
 
       this.elements.menuForms().click()
     }
+    clicarMenuLogin() {
+
+      this.elements.menuLogin().click()
+    }
+
 
 
 
@@ -20,6 +25,4 @@ export default class MenuPage extends PageBase {
     
     
   }
-  
-  //
   

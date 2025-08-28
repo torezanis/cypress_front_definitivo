@@ -2,42 +2,22 @@ require('cypress-xpath');
 import PageBase from './pageBase/base';
 
 export default class LoginPage extends PageBase {
+
     elements = {
-      popUpKabum:    () => cy.get('button[id="onetrust-accept-btn-handler"]'),
-      inputLogin:    () => cy.get('input[name="login"]'),
-      inputPassword: () => cy.get('input[name="password"]'),
-      buttomLogin:   () => cy.get('button[data-testid="login-submit-button"]')
-
-    }
-  
-
-    clickPopUp() {
-      this.elements.popUpKabum().click()
+        campoEmail:() => cy.xpath('//input[@id="email"]'),
+        password:() => cy.xpath('//input[@id="password"]'),
+        submit: () => cy.xpath('//button[@id="submitLoginBtn"]'),
+        errorMessage:()=> cy.xpath('//div[@id="message"]')
     }
 
-  
-    fillEmail(email) {
-      this.elements.inputLogin().type(email)
+    preencherEmail (valorEmail) {
+        this.elements.campoEmail().type(valorEmail)
     }
-
-    fillEmailBase(email) {
-      this.sendKeys(this.elements.inputLogin, email)
+    preencherPassword(campoSenha){
+        this.elements.password().type(campoSenha)
     }
-  
-    fillPassword(password) {
-      this.elements.inputPassword().type(password);
+    clicarSubmit (){
+        this.elements.submit().click()
     }
-  
-    clickLoginButton() {
-      this.elements.buttomLogin().click();
-    }
-  
-    dadosInvalidosVisivelLogin(element) {    
-    this.visibleContains(element)
-    
-  }
-    
-  }
-  
-  //
+}
   
